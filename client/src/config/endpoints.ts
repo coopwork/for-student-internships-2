@@ -10,4 +10,7 @@ export const ENDPOINTS = {
 		SIGN_UP: `/auth/register`,
 		CATEGORIES: `/api/categories`,
 	},
+	DELETE: {
+		PRODUCT_BY_ID: (id: string | number) => `/api/products/${id}`,
+	},
 } as const;

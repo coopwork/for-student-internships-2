@@ -15,6 +15,10 @@ import type { ProductType } from '@/entities/product/model/types.ts';
 import { ENV } from '@/config/environments.ts';
 import NO_IMAGE from '@/shared/assets/images/No_Product_Image_Available.webp';
 import { id } from 'date-fns/locale';
+import { useMutation } from '@tanstack/react-query';
+import { deleteProductRequest } from '@/entities/product/api/product.api.ts';
+import { QUERY_CLIENT } from '@/shared/api/query-client.ts';
+import { toast } from 'sonner';
 
 const ProductCardAdmin = ({ product }: { product: ProductType }) => {
 	const product_image = product.image
@@ -22,6 +26,19 @@ const ProductCardAdmin = ({ product }: { product: ProductType }) => {
 			? `${ENV.CORE_API_URL}${product.image}`
 			: `${ENV.CORE_API_URL}${product.image[0]}`
 		: NO_IMAGE;
+
+	const deleteMutation = useMutation({
+		mutationFn: deleteProductRequest, onSuccess: (isDeleted) => {
+			if(isDeleted) {
+				QUERY_CLIENT.invalidateQueries({
+					queryKey: ['products'],
+				});
+			}
+			else{
+				toast.error('Ошибка при удалении продукта');
+			}
+		}, onError: () => {toast.error('Ошибка при удалении продукта');}
+	})
 
 	return (
 		<Card className='relative mx-auto w-full max-w-sm pt-0 justify-between'>
@@ -52,6 +69,7 @@ const ProductCardAdmin = ({ product }: { product: ProductType }) => {
 				<Button
 					className='w-full'
 					variant='destructive'
+					onClick={() => deleteMutation.mutate(product.id)}
 				>
 					Удалить
 				</Button>

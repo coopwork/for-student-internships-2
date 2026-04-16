@@ -21,3 +21,8 @@ export const getProductByIdRequest = async (id: number | string) => {
 
 	return data;
 };
+
+export const deleteProductRequest = async (id: number | string) => {
+	const response = await CORE_API.delete(ENDPOINTS.DELETE.PRODUCT_BY_ID(id));
+	return response.status === 200;
+}
