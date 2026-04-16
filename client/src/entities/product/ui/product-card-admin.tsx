@@ -14,8 +14,7 @@ import { ShoppingCartIcon } from 'lucide-react';
 import type { ProductType } from '@/entities/product/model/types.ts';
 import { ENV } from '@/config/environments.ts';
 import NO_IMAGE from '@/shared/assets/images/No_Product_Image_Available.webp';
-
-
+import { id } from 'date-fns/locale';
 
 const ProductCardAdmin = ({ product }: { product: ProductType }) => {
 	const product_image = product.image
@@ -42,27 +41,23 @@ const ProductCardAdmin = ({ product }: { product: ProductType }) => {
 				</CardDescription>
 				<p className='text-xl font-bold'>{product.price}$</p>
 			</CardHeader>
-			<Link
-				to={PATHS.PRODUCT_BY_ID(product.id)}
-				className='z-30 absolute top-0 left-0 right-0 bottom-20'
-			/>
+
 			<CardFooter className='flex flex-col gap-2'>
-				<Button className='w-full' variant='outline'> 
-					Редактировать
+				<Button
+					className='w-full'
+					variant='outline'
+				>
+					<Link to={PATHS.ADMIN_EDIT_PRODUCT(product.id)}>Редактировать</Link>
 				</Button>
-				<Button className='w-full' variant='destructive'>
+				<Button
+					className='w-full'
+					variant='destructive'
+				>
 					Удалить
 				</Button>
 			</CardFooter>
 		</Card>
 	);
 };
-
-
-
-
-
-
-
 
 export default ProductCardAdmin;
