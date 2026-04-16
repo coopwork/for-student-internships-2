@@ -10,6 +10,12 @@ const HomePage = lazy(() => import('@/pages/home.tsx'));
 const OrderPage = lazy(() => import('@/pages/user/order.tsx'));
 const ProductsPage = lazy(() => import('@/pages/products.tsx'));
 const ProductDetailsPage = lazy(() => import('@/pages/product-details.tsx'));
+const ProductsCreatePage = lazy(
+	() => import('@/pages/admin/products/products-create.tsx'),
+);
+const ProductsEditPage = lazy(
+	() => import('@/pages/admin/products/products-edit.tsx'),
+);
 
 const AdminDashboardPage = lazy(() => import('@/pages/admin/dashboard.tsx'));
 const AdminProductsListPage = lazy(
@@ -68,6 +74,16 @@ const ADMIN = [
 	{
 		path: PATHS.ADMIN_PRODUCTS,
 		element: AdminProductsListPage,
+		layout: AdminLayout,
+	},
+	{
+		path: PATHS.ADMIN_CREATE_PRODUCT,
+		element: ProductsCreatePage,
+		layout: AdminLayout,
+	},
+	{
+		path: PATHS.ADMIN_EDIT_PRODUCT(':productId'),
+		element: ProductsEditPage,
 		layout: AdminLayout,
 	},
 	{
